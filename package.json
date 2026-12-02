@@ -1,0 +1,21 @@
+{
+  "name": "little-steps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Managing your baby's life from first breath to first step and beyond.",
+  "scripts": {
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "bridge": "esbuild native/bridge.js --bundle --minify --format=iife --outfile=www/vendor/capacitor-bridge.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/filesystem": "7.1.9",
+    "@capacitor/share": "7.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "7.6.11",
+    "esbuild": "^0.25.0"
+  }
+}

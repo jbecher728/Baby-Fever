@@ -1,0 +1,9 @@
+{
+  "appId": "com.jbecher728.littlesteps",
+  "appName": "Little Steps",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#fffaf6"
+  }
+}
