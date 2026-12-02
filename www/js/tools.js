@@ -1,7 +1,8 @@
 import { store } from './store.js';
 import { $, esc, sheet, closeSheet, toast, ask, fmtClock, dur } from './util.js';
 import { CHECKLISTS, MILESTONES, EMERGENCY } from './content.js';
-import { babyState, ageMonths } from './baby.js';
+import { babyState, ageMonths, kids, kidName, activeKid, setActiveKid, FIRST } from './baby.js';
+import { kidDot } from './kids.js';
 
 const ico = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
 export const TILES = [
@@ -98,7 +99,7 @@ function kicks() {
       st.n++;
       if (st.n >= 10) {
         const mins = Math.max(1, Math.round((Date.now() - st.s) / 60000));
-        store.put('log', { type: 'kicks', t: st.s, count: st.n, mins });
+        store.put('log', { type: 'kicks', t: st.s, count: st.n, mins, kid: (kids().find((k) => k.dueDate && !k.birthDate) || activeKid())?.id });
         toast(`10 movements in ${mins} min — saved`);
         st = null; save(); draw(); hist(); return;
       }
@@ -145,16 +146,19 @@ function checklist(key) {
 
 // ---------- milestones (shared) ----------
 function milestones() {
-  const b = babyState();
-  const m = b.mode === 'born' ? ageMonths(b.ageDays) : -1;
-  const s = sheet(`<h2>Milestones</h2><p class="small muted">From the CDC’s checklists: what most babies do by each age. It’s not a test — bring questions to the pediatrician, and mention it if baby loses a skill.</p><div id="ms-body"></div>
+  const list = kids();
+  let kid = activeKid();
+  const s = sheet(`<h2>Milestones</h2>${list.length > 1 ? `<div class="seg" id="ms-kids">${list.map((k) => `<button class="chip ${k.id === kid?.id ? 'on' : ''}" data-k="${k.id}">${kidDot(k.color)}${esc(kidName(k, list))}</button>`).join('')}</div>` : ''}<p class="small muted">From the CDC’s checklists: what most babies do by each age. It’s not a test — bring questions to the pediatrician, and mention it if baby loses a skill.</p><div id="ms-body"></div>
     <p class="small"><a href="https://www.cdc.gov/act-early/" target="_blank" rel="noopener">More at CDC “Learn the Signs. Act Early.”</a></p>`);
   const draw = () => {
+    const b = babyState(kid);
+    const m = b.mode === 'born' ? ageMonths(b.ageDays) : -1;
+    const pre = !kid || kid.id === FIRST ? 'ms' : `ms.${kid.id}`;
     const checks = new Set(store.all('checks').filter((c) => c.on).map((c) => c.id));
     $('#ms-body', s).innerHTML = MILESTONES.map(([mo, label, items]) => {
       const now = m >= 0 && m <= mo && !MILESTONES.some(([x]) => x < mo && m <= x);
       return `<details class="topic" ${now ? 'open' : ''}><summary>By ${esc(label)} ${now ? '<span class="tag">Now</span>' : ''}</summary><div class="in checks">${items.map((t, i) => {
-        const id = `ms.${mo}.${i}`;
+        const id = `${pre}.${mo}.${i}`;
         return `<label class="${checks.has(id) ? 'done' : ''}"><input type="checkbox" data-c="${id}" ${checks.has(id) ? 'checked' : ''}><span>${esc(t)}</span></label>`;
       }).join('')}</div></details>`;
     }).join('');
@@ -162,6 +166,14 @@ function milestones() {
   s.addEventListener('change', (e) => {
     const c = e.target.closest('[data-c]');
     if (c) { store.put('checks', { id: c.dataset.c, on: c.checked }); c.closest('label').classList.toggle('done', c.checked); }
+  });
+  $('#ms-kids', s)?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]');
+    if (!b) return;
+    kid = store.get('kids', b.dataset.k);
+    setActiveKid(kid.id);
+    s.querySelectorAll('#ms-kids .chip').forEach((c) => c.classList.toggle('on', c === b));
+    draw();
   });
   draw();
 }

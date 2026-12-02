@@ -198,3 +198,10 @@ table.t th:first-child,table.t td:first-child{text-align:left}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* children */
+.kdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}
+.chip .kdot{margin-right:6px}
+.seg.kids{margin-bottom:14px}
+.swatch{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 2px rgb(255 255 255/.6)}
+.swatch.on{border-color:var(--ink)}
