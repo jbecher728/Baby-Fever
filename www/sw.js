@@ -1,5 +1,5 @@
 // Offline cache for the web version. Bump VERSION on every release.
-const VERSION = 'ls-1.1.0';
+const VERSION = 'ls-1.2.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/config.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/content.js', 'js/baby.js', 'js/kids.js',

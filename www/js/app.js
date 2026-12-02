@@ -2,7 +2,7 @@ import { APP_NAME, APP_TAGLINE, APP_VERSION } from './config.js';
 import { store } from './store.js';
 import { $, $$, esc, sheet, closeSheet, toast, ask, getPrefs, setPrefs, todayStr, fmtDate, ago, isNative } from './util.js';
 import { babyState, ageText, ageMonths, dueFromLmp, ensureKids, kids, addKid, MAX_KIDS } from './baby.js';
-import { switcherHtml, bindSwitcher, editKid, bornSheet, childrenSettingsHtml, bindChildrenSettings } from './kids.js';
+import { switcherHtml, bindSwitcher, editKid, bornSheet, childrenSettingsHtml, bindChildrenSettings, genderLabel } from './kids.js';
 import { WEEKS, MILESTONES } from './content.js';
 import { openSync, exportFile, importFile } from './sync.js';
 import * as guide from './guide.js';
@@ -98,18 +98,18 @@ function renderToday(el) {
     const [size, note] = WEEKS[w] || WEEKS[40];
     const left = b.daysLeft;
     html += `<div class="card"><div class="hero"><div>
-        <div class="muted small">${multi || b.kid.name ? esc(b.name) + ' · ' : ''}Due ${esc(fmtDate(b.dueDate, { month: 'long', day: 'numeric', year: 'numeric' }))}</div>
+        <div class="muted small">${multi || b.kid.name ? esc(b.name) + ' · ' : ''}${b.kid.gender ? esc(genderLabel(b.kid.gender)) + ' · ' : ''}Due ${esc(fmtDate(b.dueDate, { month: 'long', day: 'numeric', year: 'numeric' }))}</div>
         <div class="big">${b.week < 0 ? '—' : `Week ${b.week}`}</div>
         <div class="muted">${b.week >= 0 ? `${b.day} day${b.day === 1 ? '' : 's'} · ` : ''}${left > 0 ? `${left} days to go` : left === 0 ? 'Due today' : `${-left} days past due`}</div>
         <div class="size">About the size of a ${esc(size)}</div></div>
         ${ring(b.pregDays / 280, kidColor)}</div>
         <p class="small" style="margin-top:12px">${esc(note)}</p>
-        <div class="row gap wrap"><a class="btn soft small" href="#guide">Read the guide</a><button class="btn ghost small" id="t-born">Baby is here!</button>${multi ? '' : `<button class="btn ghost small" id="t-addkid">+ Another baby</button>`}</div></div>`;
+        <div class="row gap wrap"><a class="btn soft small" href="#guide">Read the guide</a><button class="btn ghost small" id="t-born">Baby is here!</button><button class="btn ghost small" id="t-editkid">Edit</button>${multi ? '' : `<button class="btn ghost small" id="t-addkid">+ Another baby</button>`}</div></div>`;
   } else {
     const m = ageMonths(b.ageDays);
     const ms = MILESTONES.find((x) => x[0] >= Math.max(2, m)) || MILESTONES[MILESTONES.length - 1];
     html += `<div class="card"><div class="hero"><div>
-        <div class="muted small">Born ${esc(fmtDate(b.birthDate, { month: 'long', day: 'numeric', year: 'numeric' }))}</div>
+        <div class="muted small">${b.kid.gender ? esc(genderLabel(b.kid.gender)) + ' · ' : ''}Born ${esc(fmtDate(b.birthDate, { month: 'long', day: 'numeric', year: 'numeric' }))}</div>
         <div class="big">${esc(b.name)}</div>
         <div class="size">${esc(ageText(b.ageDays))}</div></div>${ring(Math.min(1, b.ageDays / 365), kidColor)}</div>
         <p class="small" style="margin-top:12px">${m < 24 ? `Coming up by ${esc(ms[1])}: ${esc(ms[2][0].toLowerCase())}, ${esc(ms[2][1].toLowerCase())}.` : 'Yearly checkups from age 3. Keep logging growth and visits here.'}</p>
