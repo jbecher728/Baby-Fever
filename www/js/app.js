@@ -10,6 +10,7 @@ import * as visits from './visits.js';
 import * as places from './places.js';
 import * as log from './log.js';
 import * as tools from './tools.js';
+import { openTutorial, shouldAutoOpen } from './tutorial.js';
 
 document.title = APP_NAME;
 $('#app-name').textContent = APP_NAME;
@@ -84,6 +85,7 @@ function renderToday(el) {
 
   if (!list.length) {
     html += `<div class="card coral"><h1>Welcome to ${esc(APP_NAME)}</h1><p>${esc(APP_TAGLINE)}</p>
+      <button class="btn ghost small" id="t-tour" style="margin-bottom:12px">How to use the app (1 min)</button>
       <label class="f"><span>Due date</span><input type="date" id="t-due"></label>
       <details class="more"><summary>Don’t know the due date?</summary>
         <label class="f"><span>First day of last period</span><input type="date" id="t-lmp"></label>
@@ -149,6 +151,7 @@ function renderToday(el) {
     };
   }
   $('#t-born', el)?.addEventListener('click', () => bornSheet());
+  $('#t-tour', el)?.addEventListener('click', () => openTutorial());
   $('#t-addkid', el)?.addEventListener('click', () => editKid());
   $('#t-editkid', el)?.addEventListener('click', () => editKid(b.kid));
   bindSwitcher(el, rerender);
@@ -164,6 +167,7 @@ function openSettings() {
       <label class="f"><span>Appearance</span><select id="s-theme">${[['', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => `<option value="${v}" ${(p.theme || '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <label class="f"><span>Map</span><select id="s-map"><option value="on" ${p.map !== 'off' ? 'selected' : ''}>Show map in Places</option><option value="off" ${p.map === 'off' ? 'selected' : ''}>Hide map (fully offline)</option></select>
       <span class="hint">Map pictures load from OpenStreetMap, which only sees the map area you look at — never your saved data.</span></label></div>
+    <button class="btn soft full" id="s-tour" style="margin-bottom:14px">How to use the app</button>
     <div class="card flat"><h3>Your data</h3>
       <p class="small">Everything is stored only on this phone (${store.count()} items). There are no accounts and no servers. Syncing connects your two phones directly.</p>
       <div class="row gap wrap"><button class="btn alt" id="s-sync">Sync phones</button><button class="btn ghost" id="s-export">Save backup file</button>
@@ -172,6 +176,7 @@ function openSettings() {
       <button class="btn danger small" id="s-wipe">Erase all data on this phone</button></div>
     <p class="disclaimer">${esc(APP_NAME)} ${APP_VERSION}. ${esc(APP_TAGLINE)} General information only — not medical advice. Always follow your own doctor, midwife or pediatrician. In an emergency call 911.</p>`);
   bindChildrenSettings(s);
+  $('#s-tour', s).onclick = () => openTutorial();
   $('#s-role', s).onchange = (e) => setPrefs({ role: e.target.value });
   $('#s-theme', s).onchange = (e) => { setPrefs({ theme: e.target.value }); applyTheme(); };
   $('#s-map', s).onchange = (e) => { setPrefs({ map: e.target.value }); };
@@ -191,6 +196,7 @@ function applyTheme() {
 applyTheme();
 ensureKids();
 route();
+if (shouldAutoOpen() && !kids().length) setTimeout(() => openTutorial(), 400);
 
 // Offline support for the web version
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !isNative()) {

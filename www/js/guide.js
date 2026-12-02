@@ -2,6 +2,7 @@ import { GUIDE } from './content.js';
 import { $, esc, getPrefs, setPrefs } from './util.js';
 import { babyState } from './baby.js';
 import * as tools from './tools.js';
+import { openTutorial } from './tutorial.js';
 
 export function render(el) {
   const b = babyState();
@@ -11,6 +12,7 @@ export function render(el) {
 
   el.innerHTML = `<h1>Guide</h1>
     <p class="muted">The basics for both parents, in short steps. Tap a topic to open it.</p>
+    <button class="btn soft small" id="g-tour" style="margin-bottom:12px">How to use this app</button>
     <div class="search"><input type="search" id="g-q" placeholder="Search: diapers, fever, sleep…" aria-label="Search the guide"></div>
     <div class="seg" id="g-seg">${stages.map((s) => `<button class="chip ${s === stage ? 'on' : ''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
     <div id="g-list"></div>
@@ -39,6 +41,7 @@ export function render(el) {
     draw();
   };
   $('#g-q', el).oninput = draw;
+  $('#g-tour', el).onclick = () => openTutorial();
   draw();
 }
 

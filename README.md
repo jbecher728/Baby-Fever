@@ -16,6 +16,8 @@ A private planner and guide for both parents — from the first positive test to
 
 **Up to 6 children:** twins, triplets, or siblings added over the years. Each child has a name, color, due or birth date, gender (Boy or Girl — can be added before the due date and changed only once), their own log, milestones and checkups; switch between them with the chips at the top. Twins with the same due date share mom's visits and can be marked born together.
 
+**How-to tour:** a 12-step walkthrough opens the first time the app starts; re-open it from Settings → How to use the app, or the Guide tab.
+
 **Tools:** contraction timer with a 5-1-1 check, kick counter, hospital bag and before-baby checklists, CDC milestone checklists, emergency numbers.
 
 ## How the two phones sync (no servers)
