@@ -75,6 +75,7 @@ function steps() {
     { icon: I.gear, title: 'Settings & backup', points: [
       'The gear button: children, who is using this phone, light or dark look, map on or off.',
       '<b>Save backup file</b> now and then and keep it somewhere safe.',
+      'Checklist items you might buy have a <b>Shop</b> link to Amazon. Paste an Amazon link into your own item to link that exact product.',
       ...(install ? [install] : []),
     ] },
     { icon: I.heart, title: 'You’ve got this', points: [

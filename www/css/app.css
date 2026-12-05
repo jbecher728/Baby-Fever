@@ -220,3 +220,10 @@ table.t th:first-child,table.t td:first-child{text-align:left}
 .tour-dots button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--line)}
 .tour-dots button.on::before{background:var(--coral);transform:scale(1.25)}
 .btn:disabled{opacity:.4;cursor:default}
+
+/* shop links */
+.checks .acts-r{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
+a.shop{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:12px;background:var(--sun-soft);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+a.shop::after{content:"↗";margin-left:4px;font-size:12px}
+.checks label.done a.shop{opacity:.6}
+.aff{margin-top:10px}

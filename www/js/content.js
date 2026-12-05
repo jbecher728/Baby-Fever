@@ -271,16 +271,23 @@ export const POSTPARTUM = [
 ];
 
 // ---------- checklists ----------
+// Checklist items: a string, or [text, amazon search] for things you can buy — those get a Shop link
+// automatically (see shop.js). Keep the order: checked items are remembered by position.
 export const CHECKLISTS = {
   bag: { title: 'Hospital bag', groups: [
-    ['For mom', ['Photo ID, insurance card, hospital papers', 'Phone + long charging cable', 'Robe and slippers', 'Comfy going-home outfit (still maternity size)', 'Nursing bras or soft bras', 'Toiletries, lip balm, hair ties', 'High-waisted underwear', 'Glasses / contacts', 'Snacks and a water bottle']],
-    ['For baby', ['Installed rear-facing car seat', 'Going-home outfit (newborn and 0–3 month sizes)', 'Hat and socks', 'Swaddle or blanket for the ride (over the straps)']],
-    ['For partner', ['Change of clothes', 'Toiletries', 'Snacks and drinks', 'Pillow', 'List of people to call or text']],
+    ['For mom', ['Photo ID, insurance card, hospital papers', ['Phone + long charging cable', '10 ft phone charging cable'], ['Robe and slippers', 'maternity hospital robe'], 'Comfy going-home outfit (still maternity size)', ['Nursing bras or soft bras', 'nursing bra'], 'Toiletries, lip balm, hair ties', ['High-waisted underwear', 'postpartum high waisted underwear'], 'Glasses / contacts', 'Snacks and a water bottle']],
+    ['For baby', [['Installed rear-facing car seat', 'infant car seat'], ['Going-home outfit (newborn and 0–3 month sizes)', 'newborn going home outfit'], ['Hat and socks', 'newborn hat and socks'], ['Swaddle or blanket for the ride (over the straps)', 'newborn swaddle blanket']]],
+    ['For partner', ['Change of clothes', 'Toiletries', 'Snacks and drinks', ['Pillow', 'travel pillow'], 'List of people to call or text']],
   ] },
   before: { title: 'Before baby arrives', groups: [
     ['Health', ['First prenatal visit booked', 'Choose a pediatrician', 'Pre-register at the hospital', 'Take a childbirth / newborn class', 'Tdap vaccine (27–36 weeks)']],
-    ['Home', ['Crib or bassinet with firm mattress', 'Car seat installed and checked', 'Diapers (newborn + size 1), wipes, diaper cream', 'Bottles, burp cloths, formula or pump supplies', 'Rectal thermometer', 'Smoke and CO alarms tested']],
+    ['Home', [['Crib or bassinet with firm mattress', 'bassinet firm mattress'], ['Car seat installed and checked', 'infant car seat'], ['Diapers (newborn + size 1), wipes, diaper cream', 'newborn diapers'], ['Bottles, burp cloths, formula or pump supplies', 'newborn baby bottles'], ['Rectal thermometer', 'baby rectal thermometer'], ['Smoke and CO alarms tested', 'smoke and carbon monoxide detector']]],
     ['Paperwork', ['Plan work leave (both parents)', 'Know how to add baby to insurance', 'Freezer meals and help lined up']],
+  ] },
+  proof: { title: 'Babyproofing', groups: [
+    ['Before crawling (about 6 months)', [['Anchor dressers, bookcases and TVs to the wall', 'furniture anti tip kit'], ['Outlet covers', 'outlet covers baby proofing'], ['Cabinet and drawer locks', 'baby cabinet locks'], ['Gates at the top and bottom of stairs', 'baby gate stairs'], ['Blind cords out of reach (or cordless blinds)', 'cord wraps for blinds child safety'], ['Corner guards on sharp tables', 'corner guards baby']]],
+    ['Safe storage', [['Medicines locked up high', 'medicine lock box'], 'Cleaners and chemicals up high or locked', 'Button batteries and magnets out of reach', 'Poison Control saved: 1-800-222-1222']],
+    ['Water & heat', [['Toilet locks', 'toilet lock baby'], 'Water heater set to 120°F or lower', ['Stove knob covers', 'stove knob covers'], 'Never leave baby alone near water']],
   ] },
 };
 

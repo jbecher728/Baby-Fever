@@ -1,4 +1,4 @@
-import { APP_NAME, APP_TAGLINE, APP_VERSION } from './config.js';
+import { APP_NAME, APP_TAGLINE, APP_VERSION, AFFILIATE_NOTE } from './config.js';
 import { store } from './store.js';
 import { $, $$, esc, sheet, closeSheet, toast, ask, getPrefs, setPrefs, todayStr, fmtDate, ago, isNative } from './util.js';
 import { babyState, ageText, ageMonths, dueFromLmp, ensureKids, kids, addKid, MAX_KIDS } from './baby.js';
@@ -174,6 +174,7 @@ function openSettings() {
       <label class="btn ghost">Restore backup<input type="file" id="s-import" accept=".json,application/json" hidden></label></div>
       <p class="small muted">Tip: save a backup now and then — if a phone is lost, the other phone still has everything after your last sync.</p>
       <button class="btn danger small" id="s-wipe">Erase all data on this phone</button></div>
+    <div class="card flat"><h3>Shopping links</h3><p class="small">Checklist items you might buy have a Shop link to Amazon. ${esc(AFFILIATE_NOTE)} It costs you nothing extra and helps keep this app free. Tapping a link only opens Amazon — nothing from the app is sent.</p></div>
     <p class="disclaimer">${esc(APP_NAME)} ${APP_VERSION}. ${esc(APP_TAGLINE)} General information only — not medical advice. Always follow your own doctor, midwife or pediatrician. In an emergency call 911.</p>`);
   bindChildrenSettings(s);
   $('#s-tour', s).onclick = () => openTutorial();

@@ -3,6 +3,7 @@ import { $, esc, sheet, closeSheet, toast, ask, fmtClock, dur } from './util.js'
 import { CHECKLISTS, MILESTONES, EMERGENCY } from './content.js';
 import { babyState, ageMonths, kids, kidName, activeKid, setActiveKid, FIRST } from './baby.js';
 import { kidDot } from './kids.js';
+import { shopUrl, shopFor, shopLink, affiliateNote } from './shop.js';
 
 const ico = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
 export const TILES = [
@@ -10,12 +11,13 @@ export const TILES = [
   { id: 'kicks', label: 'Kick counter', icon: ico('<path d="M8 4c3 0 4 3 4 7s-1 9-4 9-3-4-3-8 0-8 3-8zM16 9a2 2 0 1 0 0-.1M18 13.5a1.6 1.6 0 1 0 0-.1"/>') },
   { id: 'bag', label: 'Hospital bag', icon: ico('<rect x="3.5" y="7.5" width="17" height="12.5" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M12 11v5M9.5 13.5h5"/>') },
   { id: 'before', label: 'Before baby checklist', icon: ico('<path d="M5 6.5 6.5 8 9 5M5 12.5 6.5 14 9 11M5 18.5 6.5 20 9 17M12 6.5h7M12 12.5h7M12 18.5h7"/>') },
+  { id: 'proof', label: 'Babyproofing', icon: ico('<path d="M12 3.5 4.5 6.5v5c0 4.5 3.2 8 7.5 9 4.3-1 7.5-4.5 7.5-9v-5z"/><path d="M9 12l2 2 4-4"/>') },
   { id: 'milestones', label: 'Milestones', icon: ico('<path d="M4 20h4v-5h4v-5h4V5h4"/>') },
   { id: 'sos', label: 'Emergency numbers', icon: ico('<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>') },
 ];
 
 export function open(id) {
-  ({ contractions, kicks, bag: () => checklist('bag'), before: () => checklist('before'), milestones, sos })[id]?.();
+  ({ contractions, kicks, bag: () => checklist('bag'), before: () => checklist('before'), proof: () => checklist('proof'), milestones, sos })[id]?.();
 }
 
 // ---------- contraction timer (this phone) ----------
@@ -115,16 +117,17 @@ function checklist(key) {
   const L = CHECKLISTS[key];
   const s = sheet(`<h2>${esc(L.title)}</h2><div id="cl-body"></div>
     <div class="row gap" style="margin-top:12px"><input id="cl-new" placeholder="Add your own item" autocomplete="off"><button class="btn" id="cl-add">Add</button></div>
-    <p class="small muted">Checked items show on both phones after you sync.</p>`);
+    <p class="small muted">Checked items show on both phones after you sync. Items you add get a Shop link — paste an Amazon link into an item to link that exact product.</p>${affiliateNote()}`);
   const draw = () => {
     const checks = new Set(store.all('checks').filter((c) => c.on).map((c) => c.id));
     const custom = store.all('custom').filter((c) => c.list === key);
-    const groups = [...L.groups.map(([g, items], gi) => [g, items.map((txt, i) => [`${key}.${gi}.${i}`, txt])]),
-      ...(custom.length ? [['Your items', custom.map((c) => [`c.${c.id}`, c.text, c.id])]] : [])];
+    // [id, text, customId, shop url]
+    const groups = [...L.groups.map(([g, items], gi) => [g, items.map((it, i) => Array.isArray(it) ? [`${key}.${gi}.${i}`, it[0], null, shopUrl(it[1])] : [`${key}.${gi}.${i}`, it, null, null])]),
+      ...(custom.length ? [['Your items', custom.map((c) => { const sh = shopFor(c.text); return [`c.${c.id}`, sh ? sh.label : c.text, c.id, sh?.url]; })]] : [])];
     const total = groups.reduce((a, g) => a + g[1].length, 0);
     const done = groups.reduce((a, g) => a + g[1].filter(([id]) => checks.has(id)).length, 0);
     $('#cl-body', s).innerHTML = `<div class="small"><b>${done}</b> of ${total} done</div><div class="prog"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div>` +
-      groups.map(([g, items]) => `<h3 style="margin-top:14px">${esc(g)}</h3><div class="checks">${items.map(([id, txt, cid]) => `<label class="${checks.has(id) ? 'done' : ''}"><input type="checkbox" data-c="${esc(id)}" ${checks.has(id) ? 'checked' : ''}><span>${esc(txt)}</span>${cid ? `<button class="btn ghost small" data-rm="${esc(cid)}" style="margin-left:auto">Remove</button>` : ''}</label>`).join('')}</div>`).join('');
+      groups.map(([g, items]) => `<h3 style="margin-top:14px">${esc(g)}</h3><div class="checks">${items.map(([id, txt, cid, url]) => `<label class="${checks.has(id) ? 'done' : ''}"><input type="checkbox" data-c="${esc(id)}" ${checks.has(id) ? 'checked' : ''}><span>${esc(txt)}</span><span class="acts-r">${url ? shopLink(url) : ''}${cid ? `<button class="btn ghost small" data-rm="${esc(cid)}">Remove</button>` : ''}</span></label>`).join('')}</div>`).join('');
   };
   s.addEventListener('change', (e) => {
     const c = e.target.closest('[data-c]');
